@@ -3,36 +3,21 @@ import type { WaterfallItem } from '../types/feed'
 
 export default function Waterfall({
   items,
-  columns = 3,
-  gap = 14,
   onCardClick,
 }: {
   items: WaterfallItem[]
-  columns?: number
-  gap?: number
   onCardClick?: (item: WaterfallItem) => void
 }) {
   return (
-    <div
-      className="wf-container"
-      style={{
-        columnCount: columns,
-        columnGap: `${gap}px`,
-      }}
-    >
+    <div className="wf-container">
       {items.map(item => (
         <div
           key={item.id}
           className="wf-card"
           onClick={() => onCardClick?.(item)}
         >
-          <div
-            className="wf-image"
-            style={{
-              height: item.imageHeight,
-              background: `linear-gradient(135deg, ${item.avatar}, ${item.avatar}88)`,
-            }}
-          >
+          <div className="wf-image">
+            <img src={item.imageUrl} alt={item.title} />
             <span className="wf-image-label">
               {item.tags.map(t => `#${t}`).join(' ')}
             </span>
@@ -42,10 +27,7 @@ export default function Waterfall({
 
           <div className="wf-footer">
             <div className="wf-author">
-              <span
-                className="wf-author-avatar"
-                style={{ background: item.avatar }}
-              />
+              <span className="wf-author-avatar" style={{ background: item.avatar }} />
               <span className="wf-author-name">{item.author}</span>
             </div>
             <div className="wf-likes">

@@ -1,5 +1,8 @@
-/* ===== Waterfall ===== */
+/* ===== Feed Grid ===== */
 .wf-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
@@ -7,8 +10,6 @@
 }
 
 .wf-card {
-  break-inside: avoid;
-  margin-bottom: 14px;
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
@@ -22,10 +23,19 @@
 }
 
 .wf-image {
+  height: 180px;
   position: relative;
   display: flex;
   align-items: flex-end;
   padding: 12px;
+}
+
+.wf-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .wf-image-label {
@@ -90,17 +100,14 @@
 /* ========== 响应式 ========== */
 @media (max-width: 900px) {
   .wf-container {
-    column-count: 3 !important;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .wf-container {
-    column-count: 2 !important;
+    grid-template-columns: repeat(2, 1fr);
     padding: 10px;
-  }
-
-  .wf-card {
-    margin-bottom: 10px;
+    gap: 10px;
   }
 }

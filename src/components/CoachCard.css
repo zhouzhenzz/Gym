@@ -2,12 +2,11 @@
 .coach-card {
   width: 100%;
   max-width: 520px;
-  border-radius: var(--radius-5xl);
+  border-radius: var(--radius-2xl);
   padding: 26px;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
-  color: var(--text-primary);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #1a1a1a;
 }
 
 /* ---- TOP ---- */
@@ -21,9 +20,15 @@
   width: 78px;
   height: 78px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
   overflow: hidden;
+}
+
+.coach-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .coach-avatar svg {
@@ -38,7 +43,7 @@
 
 .coach-sub {
   font-size: 13px;
-  color: var(--text-muted);
+  color: #666;
   margin-top: 4px;
 }
 
@@ -47,18 +52,18 @@
   margin-top: 10px;
   font-size: 11px;
   padding: 5px 10px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-accent);
-  color: rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  color: #1a1a1a;
 }
 
 /* ---- STATS ---- */
 .coach-stats {
   margin-top: 22px;
   padding: 16px;
-  border-radius: var(--radius-3xl);
-  background: #222;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  background: #f5f5f5;
+  border: 1px solid rgba(0, 0, 0, 0.04);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
@@ -72,14 +77,14 @@
   width: 18px;
   height: 18px;
   margin: 0 auto;
-  stroke: rgba(255, 255, 255, 0.75);
+  stroke: #1a1a1a;
   fill: none;
   stroke-width: 1.6;
 }
 
 .coach-stat-label {
   font-size: 10px;
-  color: var(--text-dim);
+  color: #999;
   margin-top: 6px;
 }
 
@@ -98,16 +103,16 @@
 }
 
 .coach-box {
-  background: #222;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-2xl);
+  background: #f5f5f5;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: var(--radius-lg);
   padding: 16px;
 }
 
 .coach-box-title {
   font-size: 11px;
   letter-spacing: 1.2px;
-  color: rgba(255, 255, 255, 0.5);
+  color: #999;
   margin-bottom: 12px;
 }
 
@@ -120,19 +125,19 @@
 .coach-tag {
   padding: 10px 12px;
   border-radius: var(--radius-xl);
-  background: #2a2a2a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
   text-align: center;
   font-size: 12px;
-  color: rgba(255, 255, 255, 0.75);
+  color: #555;
   transition: var(--transition-fast);
   cursor: pointer;
   user-select: none;
 }
 
 .coach-tag:hover {
-  background: #333;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #e8e8e8;
+  border-color: rgba(0, 0, 0, 0.15);
   transform: translateY(-2px);
 }
 
@@ -145,8 +150,8 @@
 .coach-desc {
   font-size: 12px;
   line-height: 1.7;
-  color: var(--text-tertiary);
-  border-left: 2px solid rgba(255, 255, 255, 0.2);
+  color: #666;
+  border-left: 2px solid rgba(0, 0, 0, 0.1);
   padding-left: 10px;
 }
 
@@ -157,7 +162,7 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .coach-phone {
@@ -165,21 +170,20 @@
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: var(--text-secondary);
+  color: #555;
 }
 
 .coach-cta {
   padding: 10px 14px;
-  border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: transparent;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: #1a1a1a;
   font-size: 12px;
-  color: var(--text-primary);
+  color: #fff;
   cursor: pointer;
   transition: var(--transition-fast);
 }
 
 .coach-cta:hover {
-  background: #fff;
-  color: #000;
+  background: #333;
 }

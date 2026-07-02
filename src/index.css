@@ -8,9 +8,9 @@
 }
 
 :root {
-  /* 暗色栏 (TopBar / TabBar) */
-  --bar-bg: #0f0f0f;
-  --bar-border: rgba(255, 255, 255, 0.08);
+  /* 暗色栏 (TopBar / TabBar) — 已改为白色 */
+  --bar-bg: #fff;
+  --bar-border: #e5e5e5;
 
   /* 内容区亮色背景 */
   --content-bg: #f2f2f2;

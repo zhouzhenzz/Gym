@@ -1,4 +1,5 @@
 import type { CoachData } from '../types/coach'
+import { getImage } from './images'
 
 export const MOCK_COACHES: CoachData[] = [
   {
@@ -6,6 +7,7 @@ export const MOCK_COACHES: CoachData[] = [
     name: 'Liam Chen',
     title: '私人健身自由教练',
     experience: '10+ 年训练经验',
+    avatarUrl: getImage(0),
     gender: '男',
     age: 29,
     height: '178cm',
@@ -20,6 +22,7 @@ export const MOCK_COACHES: CoachData[] = [
     name: 'Sophia Wang',
     title: '瑜伽 & 普拉提导师',
     experience: '8+ 年教学经验',
+    avatarUrl: getImage(1),
     gender: '女',
     age: 31,
     height: '165cm',
@@ -34,6 +37,7 @@ export const MOCK_COACHES: CoachData[] = [
     name: 'Marcus Zhang',
     title: 'CrossFit 体能教练',
     experience: '6+ 年竞技经验',
+    avatarUrl: getImage(2),
     gender: '男',
     age: 27,
     height: '183cm',
@@ -48,6 +52,7 @@ export const MOCK_COACHES: CoachData[] = [
     name: 'Emily Liu',
     title: '运动康复 & 拉伸专家',
     experience: '12+ 年临床经验',
+    avatarUrl: getImage(3),
     gender: '女',
     age: 36,
     height: '162cm',
@@ -62,6 +67,7 @@ export const MOCK_COACHES: CoachData[] = [
     name: 'Alex Huang',
     title: '格斗 & HIIT 教练',
     experience: '9+ 年格斗训练',
+    avatarUrl: getImage(4),
     gender: '男',
     age: 30,
     height: '176cm',

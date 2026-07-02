@@ -4,10 +4,9 @@ import './CoachCard.css'
 
 interface CoachCardProps {
   coach: CoachData
-  onBook?: (coach: CoachData) => void
 }
 
-export default function CoachCard({ coach, onBook }: CoachCardProps) {
+export default function CoachCard({ coach }: CoachCardProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
 
   const toggleTag = (tag: string) => {
@@ -21,11 +20,15 @@ export default function CoachCard({ coach, onBook }: CoachCardProps) {
       {/* ---- TOP ---- */}
       <div className="coach-top">
         <div className="coach-avatar">
-          <svg viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="78" height="78" rx="39" fill="rgba(255,255,255,0.1)" />
-            <circle cx="39" cy="30" r="10" fill="rgba(255,255,255,0.4)" />
-            <path d="M22 58c0-8 7.6-14 17-14s17 6 17 14" fill="rgba(255,255,255,0.4)" />
-          </svg>
+          {coach.avatarUrl ? (
+            <img src={coach.avatarUrl} alt={coach.name} />
+          ) : (
+            <svg viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="78" height="78" rx="39" fill="rgba(0,0,0,0.08)" />
+              <circle cx="39" cy="30" r="10" fill="#1a1a1a" />
+              <path d="M22 58c0-8 7.6-14 17-14s17 6 17 14" fill="#1a1a1a" />
+            </svg>
+          )}
         </div>
         <div>
           <div className="coach-title">{coach.name}</div>
@@ -36,45 +39,12 @@ export default function CoachCard({ coach, onBook }: CoachCardProps) {
 
       {/* ---- STATS ---- */}
       <div className="coach-stats">
-        <div className="coach-stat">
-          <svg className="coach-icon" viewBox="0 0 24 24">
-            <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4z" />
-            <path d="M4 20c0-3.5 3.5-6 8-6s8 2.5 8 6" />
-          </svg>
-          <div className="coach-stat-label">性别</div>
-          <div className="coach-stat-value">{coach.gender}</div>
-        </div>
-        <div className="coach-stat">
-          <svg className="coach-icon" viewBox="0 0 24 24">
-            <path d="M12 7v10" />
-            <path d="M8 11h8" />
-          </svg>
-          <div className="coach-stat-label">年龄</div>
-          <div className="coach-stat-value">{coach.age}</div>
-        </div>
-        <div className="coach-stat">
-          <svg className="coach-icon" viewBox="0 0 24 24">
-            <path d="M7 3v18" />
-            <path d="M17 3v18" />
-          </svg>
-          <div className="coach-stat-label">身高</div>
-          <div className="coach-stat-value">{coach.height}</div>
-        </div>
-        <div className="coach-stat">
-          <svg className="coach-icon" viewBox="0 0 24 24">
-            <path d="M5 20h14" />
-            <path d="M7 16h10" />
-          </svg>
-          <div className="coach-stat-label">体重</div>
-          <div className="coach-stat-value">{coach.weight}</div>
-        </div>
-        <div className="coach-stat">
-          <svg className="coach-icon" viewBox="0 0 24 24">
-            <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" />
-          </svg>
-          <div className="coach-stat-label">区域</div>
-          <div className="coach-stat-value">{coach.location}</div>
-        </div>
+        {[['性别', coach.gender], ['年龄', coach.age], ['身高', coach.height], ['体重', coach.weight], ['区域', coach.location]].map(([label, value]) => (
+          <div className="coach-stat" key={label}>
+            <div className="coach-stat-label">{label}</div>
+            <div className="coach-stat-value">{value}</div>
+          </div>
+        ))}
       </div>
 
       {/* ---- MODULES ---- */}
@@ -108,7 +78,7 @@ export default function CoachCard({ coach, onBook }: CoachCardProps) {
           </svg>
           {coach.phone}
         </div>
-        <button className="coach-cta" onClick={() => onBook?.(coach)}>
+        <button className="coach-cta" onClick={() => alert('获得联系')}>
           预约咨询 &rarr;
         </button>
       </div>

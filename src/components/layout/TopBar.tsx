@@ -17,8 +17,8 @@ export default function TopBar() {
       {/* 中间：Logo */}
       <div className="topbar-brand">
         <svg className="topbar-logo" viewBox="0 0 32 32" fill="none">
-          <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.08)" />
-          <path d="M10 16h12M16 10v12M10 10l12 12M22 10L10 22" stroke="rgba(255,255,255,0.6)" strokeWidth="2" strokeLinecap="round" />
+          <rect width="32" height="32" rx="8" fill="rgba(0,0,0,0.04)" />
+          <path d="M10 16h12M16 10v12M10 10l12 12M22 10L10 22" stroke="rgba(0,0,0,0.25)" strokeWidth="2" strokeLinecap="round" />
         </svg>
       </div>
 

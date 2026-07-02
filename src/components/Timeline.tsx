@@ -9,6 +9,7 @@ interface Task {
 
 interface TimelineProps {
   onConfirm?: (tasks: Task[]) => void
+  onBack?: () => void
 }
 
 const START_HOUR = 8
@@ -25,7 +26,7 @@ function snap(time: number): number {
   return Math.round(time * 2) / 2
 }
 
-export default function Timeline({ onConfirm }: TimelineProps) {
+export default function Timeline({ onConfirm, onBack }: TimelineProps) {
   const [tasks, setTasks] = useState<Task[]>([
     { id: 't1', time: 8, name: 'Workout' },
     { id: 't2', time: 10, name: 'PT Session' },
@@ -136,10 +137,9 @@ export default function Timeline({ onConfirm }: TimelineProps) {
     <div className="timeline-container">
       {/* ---- Header ---- */}
       <div className="timeline-header">
-        <button className="timeline-back-btn">&lsaquo;</button>
+        <button className="timeline-back-btn" onClick={() => onBack?.()}>&lsaquo;</button>
         <div className="timeline-header-center">
           <div className="timeline-title">Timeline</div>
-          <div className="timeline-sub">30min auto-snap</div>
         </div>
         <button className="timeline-confirm-btn" onClick={() => onConfirm?.(tasks)}>
           Confirm

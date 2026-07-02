@@ -1,0 +1,52 @@
+.profile-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: var(--content-bg);
+}
+
+.profile-page::-webkit-scrollbar {
+  display: none;
+}
+
+.transition-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  height: 600px;
+}
+
+.transition-container.calendar .calendar-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.transition-container.timeline .calendar-card {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.transition-container.calendar .timeline-container {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+
+.transition-container.timeline .timeline-container {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.calendar-card, .timeline-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+}

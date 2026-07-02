@@ -32,15 +32,15 @@
   border-radius: var(--radius-sm);
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
+  color: #999;
   cursor: pointer;
   transition: color var(--transition-fast), background var(--transition-fast);
   flex-shrink: 0;
 }
 
 .topbar-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
+  color: #000;
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .topbar-btn svg {

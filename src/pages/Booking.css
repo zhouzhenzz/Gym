@@ -24,53 +24,6 @@
   max-width: 400px;
 }
 
-.booking-fab {
-  position: fixed;
-  bottom: 80px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  padding: 14px 40px;
-  border-radius: var(--radius-xl);
-  background: var(--accent-blue);
-  color: #fff;
-  border: none;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background var(--transition-fast);
-  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.4);
-}
-
-.booking-fab:hover {
-  background: var(--accent-blue-hover);
-}
-
-.booking-step-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.booking-step-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.1);
-  transition: background var(--transition-fast);
-}
-
-.booking-step-dot.active {
-  background: var(--accent-blue);
-}
-
-.booking-step-line {
-  width: 24px;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.1);
-}
-
 @media (max-width: 1024px) {
   .booking-top-row {
     flex-direction: column;

@@ -1,16 +1,42 @@
-import './Coach.css'
+import { useState } from 'react'
+import Calendar from '../components/Calendar'
+import Timeline from '../components/Timeline'
+import './Profile.css'
 
 export default function Profile() {
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null)
+  const [view, setView] = useState<'calendar' | 'timeline'>('calendar')
+
   return (
     <div className="profile-page">
-      <div className="placeholder">
-        <svg viewBox="0 0 48 48" fill="none">
-          <rect width="48" height="48" rx="12" fill="rgba(0,0,0,0.04)" />
-          <circle cx="24" cy="18" r="6" stroke="rgba(0,0,0,0.15)" strokeWidth="1.6" />
-          <path d="M12 34c0-5 5.4-9 12-9s12 4 12 9" stroke="rgba(0,0,0,0.15)" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
-        <p className="placeholder-text">个人中心（开发中）</p>
+      <div className={`transition-container ${view}`}>
+        {view === 'calendar' && (
+          <Calendar
+            selectedDate={selectedDate}
+            onDateSelect={(date) => {
+              setSelectedDate(date)
+              setView('timeline')
+            }}
+          />
+        )}
+        {view === 'timeline' && selectedDate && (
+          <Timeline
+            onConfirm={tasks => {
+              alert(
+                `日程确认！\n日期：${selectedDate.toLocaleDateString('zh-CN')}\n` +
+                  tasks.map(t => `  ${t.name} — ${formatTime(t.time)}`).join('\n')
+              )
+            }}
+            onBack={() => setView('calendar')}
+          />
+        )}
       </div>
     </div>
   )
+}
+
+function formatTime(t: number): string {
+  const h = Math.floor(t)
+  const m = t % 1 === 0 ? '00' : '30'
+  return `${h}:${m}`
 }

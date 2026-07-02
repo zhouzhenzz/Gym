@@ -21,18 +21,19 @@
   height: 100%;
   background: none;
   border: none;
-  color: var(--text-faint);
+  color: #999;
   cursor: pointer;
   transition: color var(--transition-fast);
   padding: 0;
 }
 
 .tabbar-item:hover {
-  color: var(--text-secondary);
+  color: #000;
 }
 
 .tabbar-item--active {
-  color: var(--accent-blue);
+  color: #000;
+  font-weight: 600;
 }
 
 .tabbar-icon {

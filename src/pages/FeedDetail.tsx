@@ -29,13 +29,9 @@ export default function FeedDetail() {
 
   return (
     <div className="detail-page">
-      <div
-        className="detail-cover"
-        style={{
-          height: 320,
-          background: `linear-gradient(135deg, ${item.avatar}, ${item.avatar}88)`,
-        }}
-      />
+      <div className="detail-cover">
+        <img src={item.imageUrl} alt={item.title} />
+      </div>
 
       <div className="detail-body">
         <h1 className="detail-title">{item.title}</h1>
@@ -71,7 +67,7 @@ export default function FeedDetail() {
         <div className="detail-comments">
           {comments.map(c => (
             <div key={c.id} className="comment-item">
-              <span className="comment-avatar" style={{ background: c.avatar }} />
+              <img className="comment-avatar" src={c.avatar} alt={c.author} />
               <div className="comment-body">
                 <div className="comment-top">
                   <span className="comment-author">{c.author}</span>

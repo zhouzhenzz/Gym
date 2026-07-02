@@ -29,14 +29,9 @@ export default function WaterfallDetail() {
 
   return (
     <div className="detail-page">
-      {/* 封面大图 */}
-      <div
-        className="detail-cover"
-        style={{
-          height: 320,
-          background: `linear-gradient(135deg, ${item.avatar}, ${item.avatar}88)`,
-        }}
-      />
+      <div className="detail-cover">
+        <img src={item.imageUrl} alt={item.title} />
+      </div>
 
       <div className="detail-body">
         {/* 标题 */}
@@ -86,10 +81,7 @@ export default function WaterfallDetail() {
         <div className="detail-comments">
           {comments.map(c => (
             <div key={c.id} className="comment-item">
-              <span
-                className="comment-avatar"
-                style={{ background: c.avatar }}
-              />
+              <img className="comment-avatar" src={c.avatar} alt={c.author} />
               <div className="comment-body">
                 <div className="comment-top">
                   <span className="comment-author">{c.author}</span>

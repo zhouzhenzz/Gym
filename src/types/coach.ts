@@ -3,7 +3,7 @@ export interface CoachData {
   name: string
   title: string
   experience: string
-  avatar?: string
+  avatarUrl?: string
   gender: string
   age: number
   height: string

@@ -1,10 +1,10 @@
 import type { WaterfallItem } from '../types/feed'
+import { getImage } from './images'
 
 // ============================================================
 // 帖子数据
 // ============================================================
 const AUTHORS = ['Fiona', '张教练', 'Liam', '运动康复师', 'Mia', 'Eva', 'Ryan']
-const AVATARS = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dfe6e9', '#a29bfe']
 const TITLES = [
   '今天练背日，分享一套动作',
   '减脂餐这样吃，一周掉2斤',
@@ -25,13 +25,13 @@ const TITLES = [
 
 export function generateMock(count: number): WaterfallItem[] {
   return Array.from({ length: count }, (_, i) => {
-    const ai = i % AUTHORS.length
     return {
       id: `w${i}`,
-      imageHeight: 140 + Math.floor(Math.random() * 180),
+      imageHeight: 180,
+      imageUrl: getImage(i),
       title: TITLES[i % TITLES.length],
-      author: AUTHORS[ai],
-      avatar: AVATARS[ai],
+      author: AUTHORS[i % AUTHORS.length],
+      avatar: getImage(i + 5),
       likes: Math.floor(Math.random() * 2000),
       tags: ['健身', '训练', '健康'].slice(0, 1 + Math.floor(Math.random() * 3)),
     }
@@ -51,7 +51,6 @@ export interface MockComment {
 }
 
 const COMMENTERS = ['Tom', 'Lisa', '健身达人', '瑜伽爱好者', '小明', '教练A', '王姐']
-const COMMENT_AVATARS = ['#fab1a0', '#81ecec', '#74b9ff', '#a29bfe', '#55efc4', '#fd79a8', '#636e72']
 const COMMENT_CONTENTS = [
   '这套动作很实用，收藏了！',
   '请教一下，新手能做吗？',
@@ -73,13 +72,12 @@ const COMMENT_CONTENTS = [
 export function generateComments(_postId: string): MockComment[] {
   const count = 3 + Math.floor(Math.random() * 8)
   return Array.from({ length: count }, (_, i) => {
-    const ci = i % COMMENTERS.length
     const h = Math.floor(Math.random() * 24)
     const m = Math.floor(Math.random() * 60)
     return {
       id: `c_${_postId}_${i}`,
-      author: COMMENTERS[ci],
-      avatar: COMMENT_AVATARS[ci],
+      author: COMMENTERS[i % COMMENTERS.length],
+      avatar: getImage(i + 3),
       content: COMMENT_CONTENTS[i % COMMENT_CONTENTS.length],
       time: `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}`,
       likes: Math.floor(Math.random() * 50),

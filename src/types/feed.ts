@@ -31,6 +31,7 @@ export interface FeedListResponse {
 export interface WaterfallItem {
   id: string
   imageHeight: number
+  imageUrl: string
   title: string
   author: string
   avatar: string
@@ -55,6 +56,7 @@ export function toWaterfallItem(item: FeedItem, columnWidth: number): WaterfallI
     avatar: item.authorAvatar,
     likes: item.likeCount,
     tags: item.tags,
+    imageUrl: item.coverUrl,
     imageHeight: Math.round((item.coverHeight / item.coverWidth) * columnWidth),
   }
 }
