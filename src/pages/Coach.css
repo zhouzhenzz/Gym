@@ -1,0 +1,79 @@
+.coach-page,
+.messages-page,
+.profile-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: var(--content-bg);
+}
+
+/* ===== 私教列表专属 ===== */
+.coach-page {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 20px 40px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: var(--content-bg);
+}
+
+.coach-page::-webkit-scrollbar {
+  display: none;
+}
+
+.coach-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+  max-width: 1120px;
+  /* 行列间距一致，左右与卡片间等距 */
+  column-gap: 28px;
+  row-gap: 28px;
+}
+
+.coach-list > .coach-card {
+  flex: 0 1 520px;
+  min-width: 340px;
+}
+
+/* 手机端：单列 */
+@media (max-width: 740px) {
+  .coach-page {
+    padding: 20px 12px 32px;
+  }
+
+  .coach-list {
+    column-gap: 20px;
+    row-gap: 20px;
+  }
+
+  .coach-list > .coach-card {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 520px;
+  }
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.placeholder svg {
+  width: 48px;
+  height: 48px;
+}
+
+.placeholder-text {
+  font-size: 13px;
+  color: var(--content-text-muted);
+}

@@ -1,0 +1,12 @@
+.home {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: var(--content-bg);
+}
+
+.home::-webkit-scrollbar {
+  display: none;
+}

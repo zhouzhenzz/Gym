@@ -1,0 +1,221 @@
+.detail-page {
+  min-height: 100vh;
+  background: #f2f2f2;
+}
+
+.detail-cover {
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.detail-body {
+  padding: 24px 20px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.detail-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.detail-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-author-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.detail-author-name {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.detail-likes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #999;
+}
+
+.detail-likes svg {
+  width: 18px;
+  height: 18px;
+  color: #ff4757;
+  fill: #ff4757;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.detail-tag {
+  font-size: 12px;
+  color: #2563eb;
+  background: #eef2ff;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.detail-content {
+  font-size: 15px;
+  color: #444;
+  line-height: 1.8;
+}
+
+.detail-content p {
+  margin-bottom: 12px;
+}
+
+/* ===== 分割线 ===== */
+.detail-divider {
+  height: 1px;
+  background: #e0e0e0;
+  margin: 36px 0 28px;
+}
+
+/* ===== 评论 ===== */
+.detail-comment-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.detail-comment-header h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.detail-comment-count {
+  font-size: 13px;
+  color: #999;
+}
+
+.detail-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 36px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.comment-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.comment-author {
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+}
+
+.comment-time {
+  font-size: 11px;
+  color: #bbb;
+}
+
+.comment-text {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.comment-footer {
+  display: flex;
+  align-items: center;
+}
+
+.comment-likes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: #bbb;
+  cursor: pointer;
+}
+
+.comment-likes svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ===== 返回 ===== */
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  color: #2563eb;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.detail-back:hover {
+  text-decoration: underline;
+}
+
+/* ===== 空态 ===== */
+.detail-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+  color: #999;
+}
+
+.detail-empty button {
+  color: #2563eb;
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}

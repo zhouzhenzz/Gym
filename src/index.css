@@ -1,0 +1,90 @@
+/* ========== CSS Reset & Variables ========== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 暗色栏 (TopBar / TabBar) */
+  --bar-bg: #0f0f0f;
+  --bar-border: rgba(255, 255, 255, 0.08);
+
+  /* 内容区亮色背景 */
+  --content-bg: #f2f2f2;
+  --content-text: #1a1a1a;
+  --content-text-secondary: #666;
+  --content-text-muted: #999;
+
+  /* 组件卡片 (玻璃拟态) */
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-hover: rgba(255, 255, 255, 0.08);
+  --bg-subtle: rgba(255, 255, 255, 0.03);
+  --bg-subtle2: rgba(255, 255, 255, 0.04);
+  --border-card: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-medium: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.10);
+  --border-accent: rgba(255, 255, 255, 0.15);
+
+  /* 文字 (暗色组件内) */
+  --text-primary: #fff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+  --text-tertiary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --text-dim: rgba(255, 255, 255, 0.45);
+  --text-faint: rgba(255, 255, 255, 0.4);
+  --text-time: rgba(255, 255, 255, 0.3);
+
+  --accent-blue: #2563eb;
+  --accent-blue-hover: #1d4ed8;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
+  --radius-4xl: 24px;
+  --radius-5xl: 28px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 40px 120px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --blur-card: blur(22px);
+  --blur-inner: blur(14px);
+  --transition-fast: 0.2s;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--content-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--content-text);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100%;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+}
